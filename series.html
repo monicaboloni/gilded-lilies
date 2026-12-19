@@ -241,6 +241,19 @@
     box-shadow: none;
   }
 
+  .series-cover-fallback {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    padding: 1rem;
+    background: linear-gradient(135deg, var(--pink-pale), var(--pink-pill));
+    color: var(--maroon);
+    font-size: .85rem;
+    font-style: italic;
+    letter-spacing: .03em;
+  }
+
   .series-cover {
     display: block;
     width: 100%;
@@ -374,6 +387,186 @@
     .series { padding: 2.5rem 1rem; }
     .episodes { padding: 1.1rem 0.9rem 1.4rem; }
   }
+
+  /* ---------- REFINED LAYOUT — ORIGINAL BRAND PALETTE ---------- */
+  .hero {
+    min-height: 330px;
+    padding: 6.5rem 1.5rem 4.25rem;
+    background:
+      linear-gradient(160deg, rgba(122,42,32,.34), rgba(122,42,32,.42)),
+      url('./assets/hero-bg.jpg') center 38% / cover;
+  }
+
+  .site-nav { top: 1.4rem; gap: .35rem; }
+  .site-nav a {
+    padding: .55rem 1rem;
+    font-family: 'Lora', serif;
+    font-size: .86rem;
+    letter-spacing: .025em;
+    transition: background .2s ease, color .2s ease, transform .2s ease;
+  }
+  .site-nav a:hover {
+    background: rgba(255,255,255,.2);
+    transform: translateY(-1px);
+  }
+  .site-nav a[aria-current="page"] {
+    background: var(--pink-pill);
+    color: var(--maroon);
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(3.3rem, 9vw, 6.4rem);
+    font-weight: 600;
+    font-stretch: normal;
+    transform: none;
+    letter-spacing: -.045em;
+    line-height: 1;
+    text-shadow: 0 3px 24px rgba(0,0,0,.22);
+  }
+  .hero-tagline {
+    margin-top: 1rem;
+    color: #ffe6f2;
+    font-size: clamp(.9rem, 2vw, 1.05rem);
+    letter-spacing: .035em;
+  }
+
+  .series {
+    padding: clamp(3.25rem, 7vw, 5.25rem) 1.5rem 4rem;
+  }
+  .series h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2.35rem, 5vw, 3.25rem);
+    font-weight: 600;
+    transform: none;
+    letter-spacing: -.035em;
+    margin-bottom: .55rem;
+  }
+  .series-intro {
+    max-width: 520px;
+    font-size: .98rem;
+    line-height: 1.8;
+    margin-bottom: 2.6rem;
+  }
+
+  .series-grid {
+    max-width: 1040px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 300px));
+    gap: 1.6rem;
+  }
+  .series-card {
+    background: var(--pink-pale);
+    border: 1px solid #c76e97;
+    border-radius: 16px;
+    color: var(--maroon);
+    box-shadow: 0 8px 24px rgba(122,42,32,.10);
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, opacity .25s ease;
+  }
+  .series-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--pink-deep);
+    box-shadow: 0 16px 34px rgba(122,42,32,.18);
+  }
+  .series-card[aria-expanded="true"] {
+    border: 1px solid var(--pink-deep);
+    box-shadow: 0 14px 34px rgba(122,42,32,.2);
+  }
+  .series-card.dimmed {
+    filter: saturate(.7);
+    opacity: .55;
+  }
+  .series-cover { aspect-ratio: 4 / 3; object-position: center 28%; }
+  .series-body { padding: 1.25rem 1.35rem 1.4rem; }
+  .series-body h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    color: var(--maroon);
+    font-size: 1.42rem;
+    letter-spacing: -.02em;
+    margin-bottom: .5rem;
+  }
+  .series-body p { font-size: .9rem; line-height: 1.7; }
+  .series-meta {
+    display: inline-flex;
+    margin-top: 1.05rem;
+    padding: .35rem .7rem;
+    border-radius: 999px;
+    background: rgba(246,169,207,.55);
+    color: var(--maroon);
+    font-size: .76rem;
+    font-style: normal;
+    letter-spacing: .025em;
+  }
+
+  .episodes {
+    max-width: 1040px;
+    margin-top: 2.5rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    background: var(--pink-pale);
+    border: 1px solid #c76e97;
+    border-radius: 18px;
+    box-shadow: 0 12px 36px rgba(122,42,32,.12);
+  }
+  .episodes-head {
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(122,42,32,.18);
+  }
+  .episodes-head h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    color: var(--maroon);
+    font-size: clamp(1.45rem, 3vw, 1.9rem);
+    letter-spacing: -.025em;
+  }
+  .close-btn {
+    padding: .6rem 1.1rem;
+    background: var(--pink-pill);
+    color: var(--maroon);
+    font-size: .82rem;
+    transition: background .2s ease, transform .2s ease;
+  }
+  .close-btn:hover {
+    background: var(--pink-pill-hover);
+    transform: translateY(-1px);
+  }
+  .episode h4 {
+    font-family: 'Playfair Display', Georgia, serif;
+    color: var(--maroon);
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: .7rem;
+  }
+  .video-wrap {
+    border-radius: 13px;
+    box-shadow: 0 5px 18px rgba(30,15,22,.16);
+  }
+  .back {
+    margin-top: 2.75rem;
+    color: var(--maroon);
+    font-size: .9rem;
+    transition: color .2s ease;
+  }
+  .back:hover { color: var(--pink-deep); }
+  footer {
+    padding: 1.7rem 1rem;
+    color: var(--maroon);
+    font-size: .76rem;
+    letter-spacing: .06em;
+    border-top: 1px solid rgba(122,42,32,.16);
+  }
+
+  @media (max-width: 600px) {
+    .hero { min-height: 290px; padding: 6rem 1rem 3.25rem; }
+    .site-nav { gap: .15rem; padding: 0 .5rem; }
+    .site-nav a { padding: .48rem .7rem; font-size: .76rem; }
+    .series { padding: 3rem 1rem 3.25rem; }
+    .series-grid {
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 390px;
+    }
+    .series-cover { aspect-ratio: 16 / 10; }
+    .episodes { border-radius: 15px; }
+  }
+
 </style>
 </head>
 <body>
@@ -416,7 +609,7 @@
       {
         key: 'diana',
         title: 'Princess Diana',
-        cover: 'assets/dianathumbnail.png',
+        cover: './assets/dianathumbnail.png',
         description: 'the life, the marriage, and the myth of the people\'s princess.',
         episodes: [
           { title: 'Princess Diana Part 1', id: 'MKkYxoj42pY' },
@@ -451,6 +644,15 @@
       const img = el('img', 'series-cover');
       img.src = s.cover;
       img.alt = s.title + ' series cover';
+      img.loading = 'lazy';
+      img.onerror = function () {
+        console.warn('Could not load series cover:', s.cover);
+        img.style.display = 'none';
+        const fallback = el('div', 'series-cover-fallback', 'cover image unavailable');
+        fallback.setAttribute('role', 'img');
+        fallback.setAttribute('aria-label', s.title + ' cover image unavailable');
+        card.insertBefore(fallback, card.firstChild);
+      };
       card.appendChild(img);
 
       const body = el('div', 'series-body');
