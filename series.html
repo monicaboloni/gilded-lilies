@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RTB1JZ61DR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-RTB1JZ61DR');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>series | Gilded Lilies</title>
+<meta name="description" content="Every Gilded Lilies series in one place. Pick a series to watch all the episodes.">
+<meta property="og:title" content="series | Gilded Lilies">
+<meta property="og:description" content="multi-part deep dives, all in one place.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink-deep: #c8127a;
+    --pink-bright: #ff86c4;
+    --pink-pale: #ffc3e0;
+    --pink-pill: #f6a9cf;
+    --pink-pill-hover: #f592c3;
+    --maroon: #7a2a20;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--pink-bright);
+    font-family: 'Lora', serif;
+    color: var(--maroon);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { text-decoration: none; }
+
+
+  /* ---------- PAGE TRANSITIONS ---------- */
+  @view-transition { navigation: auto; }
+
+  .hero { view-transition-name: hero; }
+  .site-nav { view-transition-name: nav; }
+  .hero-title { view-transition-name: title; }
+  .hero-tagline { view-transition-name: tagline; }
+  .uploads, .suggest, .substack, .series { view-transition-name: content; }
+
+  /* the nav highlight is its own layer, so it slides from one link to the other */
+  .site-nav a[aria-current="page"]::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 999px;
+    background: var(--pink-pill);
+    view-transition-name: navpill;
+  }
+
+  /* layering: hero photo at the back, then content, highlight, and text on top */
+  ::view-transition-group(hero) { z-index: 1; overflow: clip; }
+  ::view-transition-group(content) { z-index: 2; }
+  ::view-transition-group(navpill) { z-index: 3; }
+  ::view-transition-group(nav),
+  ::view-transition-group(title),
+  ::view-transition-group(tagline) { z-index: 4; }
+
+  /* everything glides together, slow and smooth */
+  ::view-transition-group(*) {
+    animation-duration: 0.8s;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  /* hero shrinks/grows as one photo instead of stretching */
+  ::view-transition-old(hero),
+  ::view-transition-new(hero) { height: 100%; object-fit: cover; }
+
+  ::view-transition-old(navpill),
+  ::view-transition-new(navpill) { height: 100%; }
+
+  /* page content fades out fast, then fades in once the hero has mostly settled */
+  ::view-transition-old(content) { animation: vt-out 0.25s ease both; }
+  ::view-transition-new(content) { animation: vt-in 0.5s 0.35s ease both; }
+
+  @keyframes vt-out { to { opacity: 0; } }
+  @keyframes vt-in { from { opacity: 0; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    @view-transition { navigation: none; }
+  }
+
+  /* ---------- TOP NAV ---------- */
+  .site-nav {
+    position: absolute;
+    top: 1.25rem;
+    left: 0;
+    right: 0;
+    z-index: 3;
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .site-nav a {
+    position: relative;
+    z-index: 0;
+    color: #ffffff;
+    font-size: 0.95rem;
+    padding: 0.45rem 1.1rem;
+    border-radius: 999px;
+    text-shadow: 0 1px 4px rgba(122,42,32,0.45);
+    transition: background 0.15s ease;
+  }
+
+  .site-nav a:hover { background: rgba(255,255,255,0.22); }
+
+  .site-nav a[aria-current="page"] {
+    color: var(--maroon);
+    text-shadow: none;
+  }
+
+  .site-nav a[aria-current="page"]:hover { background: none; }
+
+  .site-nav a:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+
+  /* ---------- HEADER ---------- */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background:
+      linear-gradient(160deg, rgba(122,42,32,0.34) 0%, rgba(122,42,32,0.22) 45%, rgba(122,42,32,0.4) 100%),
+      url('assets/hero-bg.jpg');
+    background-size: cover;
+    background-position: center 35%;
+    padding: 5rem 1.5rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero-title {
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: 700;
+    font-stretch: condensed;
+    transform: scaleX(0.72);
+    transform-origin: center;
+    font-size: clamp(3rem, 11vw, 6rem);
+    color: #ffffff;
+    margin: 0;
+    letter-spacing: -0.01em;
+    line-height: 0.95;
+  }
+
+  .hero-tagline {
+    font-style: italic;
+    font-size: clamp(0.95rem, 2.4vw, 1.15rem);
+    color: #ffe6f2;
+    margin: 0.9rem 0 0;
+  }
+
+  /* ---------- SERIES SECTION ---------- */
+  .series {
+    padding: 3rem 1.5rem 3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .series h2 {
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: 700;
+    font-stretch: condensed;
+    transform: scaleX(0.75);
+    display: inline-block;
+    font-size: clamp(2rem, 5.5vw, 2.9rem);
+    color: var(--maroon);
+    margin: 0 0 0.75rem;
+  }
+
+  .series-intro {
+    max-width: 460px;
+    margin: 0 0 2.25rem;
+    line-height: 1.7;
+  }
+
+  /* grid of series */
+  .series-grid {
+    width: 100%;
+    max-width: 900px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 280px));
+    justify-content: center;
+    gap: 1.5rem;
+    text-align: left;
+  }
+
+  .series-card {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+    background: var(--pink-pale);
+    border: 1px solid #c76e97;
+    border-radius: 18px;
+    color: var(--maroon);
+    font-family: 'Lora', serif;
+    font-size: 1rem;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(122,42,32,0.08);
+    transition: transform 0.2s ease, filter 0.4s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  .series-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(122,42,32,0.18);
+  }
+
+  .series-card:focus-visible { outline: 2px solid var(--pink-deep); outline-offset: 3px; }
+
+  .series-card[aria-expanded="true"] {
+    border-color: var(--pink-deep);
+    border-width: 2px;
+    box-shadow: 0 8px 22px rgba(122,42,32,0.25);
+  }
+
+  /* when one series is open, the others go dark */
+  .series-card.dimmed {
+    filter: brightness(0.3);
+    transform: none;
+    box-shadow: none;
+  }
+
+  .series-cover {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    background: var(--pink-pill);
+  }
+
+  .series-body { padding: 1.1rem 1.25rem 1.3rem; }
+
+  .series-body h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    line-height: 1.3;
+    margin: 0 0 0.4rem;
+  }
+
+  .series-body p {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+
+  .series-meta {
+    margin-top: 1rem;
+    font-size: 0.85rem;
+    font-style: italic;
+    color: #a44a75;
+  }
+
+  /* opened series: all episodes */
+  .episodes {
+    width: 100%;
+    max-width: 1000px;
+    margin-top: 2rem;
+    padding: 1.5rem 1.25rem 1.75rem;
+    background: var(--pink-pale);
+    border: 1px solid #c76e97;
+    border-radius: 18px;
+    scroll-margin-top: 1rem;
+    animation: panel-in 0.4s ease both;
+  }
+
+  .episodes[hidden] { display: none; }
+
+  @keyframes panel-in { from { opacity: 0; transform: translateY(10px); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .episodes { animation: none; }
+    .series-card { transition: filter 0.2s ease; }
+  }
+
+  .episodes-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.25rem;
+    text-align: left;
+  }
+
+  .episodes-head h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.3rem, 3.5vw, 1.7rem);
+    margin: 0;
+  }
+
+  .close-btn {
+    padding: 0.55rem 1.2rem;
+    background: var(--pink-pill);
+    color: var(--maroon);
+    font-family: 'Lora', serif;
+    font-size: 0.9rem;
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+
+  .close-btn:hover { background: var(--pink-pill-hover); }
+  .close-btn:focus-visible { outline: 2px solid var(--pink-deep); outline-offset: 2px; }
+
+  .episode-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .episode { text-align: left; }
+
+  .episode h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    margin: 0 0 0.6rem 0.25rem;
+  }
+
+  .video-wrap {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%; /* 16:9 */
+    border-radius: 12px;
+    overflow: hidden;
+    background: #000;
+  }
+
+  .video-wrap iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .back {
+    display: inline-block;
+    margin-top: 2.5rem;
+    color: var(--maroon);
+    font-style: italic;
+    border-bottom: 1px solid var(--maroon);
+  }
+
+  footer {
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.85rem;
+    color: #a44a75;
+  }
+
+  @media (max-width: 480px) {
+    .series { padding: 2.5rem 1rem; }
+    .episodes { padding: 1.1rem 0.9rem 1.4rem; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="hero">
+    <nav class="site-nav" aria-label="main">
+      <a href="index.html">home</a>
+      <a href="substack.html">substack</a>
+      <a href="series.html" aria-current="page">series</a>
+      <a href="suggest.html">suggest a video</a>
+    </nav>
+    <h1 class="hero-title">Gilded Lilies</h1>
+    <p class="hero-tagline">media, history, and the glitter on top</p>
+  </header>
+
+  <main class="series">
+    <h2>the series</h2>
+    <p class="series-intro">long stories, told properly. pick one and settle in.</p>
+
+    <div class="series-grid" id="series-grid"></div>
+
+    <section class="episodes" id="episodes" aria-live="polite" hidden>
+      <div class="episodes-head">
+        <h3 id="episodes-title"></h3>
+        <button type="button" class="close-btn" id="close-btn">close</button>
+      </div>
+      <div class="episode-grid" id="episode-grid"></div>
+    </section>
+
+    <a class="back" href="index.html">back to the gold</a>
+  </main>
+
+  <footer>gilded lilies · media, history &amp; the glitter on top</footer>
+
+  <script>
+    /* ---------- ADD NEW SERIES HERE ----------
+       Copy one block, change the details, and add it to the list.
+       "id" is the part of the YouTube link after v=  */
+    const SERIES = [
+      {
+        key: 'diana',
+        title: 'Princess Diana',
+        cover: 'assets/dianathumbnail.png',
+        description: 'the life, the marriage, and the myth of the people\'s princess.',
+        episodes: [
+          { title: 'Princess Diana Part 1', id: 'MKkYxoj42pY' },
+          { title: 'Princess Diana Part 2', id: '2ZE5DJEabF0' },
+          { title: 'Princess Diana Part 3', id: '39koJUkVGk4' }
+        ]
+      }
+    ];
+
+    const grid = document.getElementById('series-grid');
+    const panel = document.getElementById('episodes');
+    const panelTitle = document.getElementById('episodes-title');
+    const episodeGrid = document.getElementById('episode-grid');
+    const closeBtn = document.getElementById('close-btn');
+    let openKey = null;
+
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text) node.textContent = text;
+      return node;
+    }
+
+    // build the cards
+    SERIES.forEach(function (s) {
+      const card = el('button', 'series-card');
+      card.type = 'button';
+      card.dataset.key = s.key;
+      card.setAttribute('aria-expanded', 'false');
+      card.setAttribute('aria-controls', 'episodes');
+
+      const img = el('img', 'series-cover');
+      img.src = s.cover;
+      img.alt = s.title + ' series cover';
+      card.appendChild(img);
+
+      const body = el('div', 'series-body');
+      body.appendChild(el('h3', '', s.title));
+      body.appendChild(el('p', '', s.description));
+
+      const meta = el('div', 'series-meta');
+      meta.appendChild(el('span', '', s.episodes.length + ' episodes'));
+      body.appendChild(meta);
+
+      card.appendChild(body);
+      card.addEventListener('click', function () {
+        openKey === s.key ? closeSeries() : openSeries(s);
+      });
+      grid.appendChild(card);
+    });
+
+    function setCards() {
+      grid.querySelectorAll('.series-card').forEach(function (card) {
+        const isOpen = card.dataset.key === openKey;
+        card.setAttribute('aria-expanded', String(isOpen));
+        card.classList.toggle('dimmed', openKey !== null && !isOpen);
+      });
+    }
+
+    function openSeries(s) {
+      openKey = s.key;
+      panelTitle.textContent = s.title;
+      episodeGrid.innerHTML = '';
+
+      s.episodes.forEach(function (ep) {
+        const wrap = el('div', 'episode');
+        wrap.appendChild(el('h4', '', ep.title));
+        const vw = el('div', 'video-wrap');
+        const frame = document.createElement('iframe');
+        frame.src = 'https://www.youtube.com/embed/' + ep.id;
+        frame.title = ep.title;
+        frame.loading = 'lazy';
+        frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        frame.allowFullscreen = true;
+        vw.appendChild(frame);
+        wrap.appendChild(vw);
+        episodeGrid.appendChild(wrap);
+      });
+
+      panel.hidden = false;
+      setCards();
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      panel.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    }
+
+    function closeSeries() {
+      const key = openKey;
+      openKey = null;
+      panel.hidden = true;
+      episodeGrid.innerHTML = ''; // stops any playing video
+      setCards();
+      const card = grid.querySelector('[data-key="' + key + '"]');
+      if (card) card.focus();
+    }
+
+    closeBtn.addEventListener('click', closeSeries);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && openKey) closeSeries();
+    });
+  </script>
+
+</body>
+</html>
