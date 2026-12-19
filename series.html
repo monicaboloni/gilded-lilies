@@ -245,7 +245,7 @@
     display: grid;
     place-items: center;
     width: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 1 / 1;
     padding: 1rem;
     background: linear-gradient(135deg, var(--pink-pale), var(--pink-pill));
     color: var(--maroon);
@@ -475,7 +475,7 @@
     filter: saturate(.7);
     opacity: .55;
   }
-  .series-cover { aspect-ratio: 4 / 3; object-position: center 28%; }
+  .series-cover { aspect-ratio: 1 / 1; object-position: center; }
   .series-body { padding: 1.25rem 1.35rem 1.4rem; }
   .series-body h3 {
     font-family: 'Playfair Display', Georgia, serif;
@@ -563,8 +563,74 @@
       grid-template-columns: minmax(0, 1fr);
       max-width: 390px;
     }
-    .series-cover { aspect-ratio: 16 / 10; }
+    .series-cover { aspect-ratio: 1 / 1; }
     .episodes { border-radius: 15px; }
+  }
+
+  /* ---------- SIDE-BY-SIDE: EPISODES OPEN NEXT TO THE SERIES CARD ---------- */
+  .series-layout {
+    width: 100%;
+    max-width: 1560px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 1.6rem;
+  }
+
+  .series-layout .series-grid {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  /* once a series is open, the cards slim down into a column on the left */
+  .series-layout.is-open .series-grid {
+    flex: 0 0 260px;
+    max-width: 260px;
+    grid-template-columns: minmax(0, 1fr);
+    justify-content: start;
+  }
+
+  /* the episodes panel takes the rest of the row, to the right of the card */
+  .series-layout .episodes {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    margin-top: 0;
+    padding: clamp(1rem, 2vw, 1.5rem);
+  }
+
+  /* one episode per row, so each video fills the panel */
+  .series-layout .episode-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .series-layout .episode h4 { font-size: 1.1rem; }
+
+  @keyframes panel-in-side { from { opacity: 0; transform: translateX(14px); } }
+  .series-layout .episodes { animation-name: panel-in-side; }
+
+  /* on tablets and phones there's no room beside the card, so it stacks again */
+  @media (max-width: 820px) {
+    .series-layout,
+    .series-layout.is-open {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .series-layout.is-open .series-grid {
+      flex: 0 0 auto;
+      width: 100%;
+      max-width: 390px;
+    }
+
+    .series-layout .episodes {
+      flex: 0 0 auto;
+      width: 100%;
+      margin-top: 0.5rem;
+      animation-name: panel-in;
+    }
   }
 
 </style>
@@ -586,15 +652,17 @@
     <h2>the series</h2>
     <p class="series-intro">long stories, told properly. pick one and settle in.</p>
 
-    <div class="series-grid" id="series-grid"></div>
+    <div class="series-layout" id="series-layout">
+      <div class="series-grid" id="series-grid"></div>
 
-    <section class="episodes" id="episodes" aria-live="polite" hidden>
-      <div class="episodes-head">
-        <h3 id="episodes-title"></h3>
-        <button type="button" class="close-btn" id="close-btn">close</button>
-      </div>
-      <div class="episode-grid" id="episode-grid"></div>
-    </section>
+      <section class="episodes" id="episodes" aria-live="polite" hidden>
+        <div class="episodes-head">
+          <h3 id="episodes-title"></h3>
+          <button type="button" class="close-btn" id="close-btn">close</button>
+        </div>
+        <div class="episode-grid" id="episode-grid"></div>
+      </section>
+    </div>
 
     <a class="back" href="index.html">back to the gold</a>
   </main>
@@ -609,7 +677,7 @@
       {
         key: 'diana',
         title: 'Princess Diana',
-        cover: './assets/dianathumbnail.png',
+        cover: './assets/diana-coverimage.png',
         description: 'the life, the marriage, and the myth of the people\'s princess.',
         episodes: [
           { title: 'Princess Diana Part 1', id: 'MKkYxoj42pY' },
@@ -619,11 +687,13 @@
       }
     ];
 
+    const layout = document.getElementById('series-layout');
     const grid = document.getElementById('series-grid');
     const panel = document.getElementById('episodes');
     const panelTitle = document.getElementById('episodes-title');
     const episodeGrid = document.getElementById('episode-grid');
     const closeBtn = document.getElementById('close-btn');
+    const stackedQuery = window.matchMedia('(max-width: 820px)');
     let openKey = null;
 
     function el(tag, className, text) {
@@ -671,6 +741,7 @@
     });
 
     function setCards() {
+      layout.classList.toggle('is-open', openKey !== null);
       grid.querySelectorAll('.series-card').forEach(function (card) {
         const isOpen = card.dataset.key === openKey;
         card.setAttribute('aria-expanded', String(isOpen));
@@ -700,8 +771,12 @@
 
       panel.hidden = false;
       setCards();
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      panel.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+
+      // only scroll when the panel is stacked below the card (small screens)
+      if (stackedQuery.matches) {
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        panel.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      }
     }
 
     function closeSeries() {
