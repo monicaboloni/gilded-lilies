@@ -10,7 +10,7 @@
 <meta property="og:title" content="series | Gilded Lilies">
 <meta property="og:description" content="multi-part deep dives, all in one place.">
 <meta property="og:type" content="website">
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="">
@@ -22,17 +22,21 @@
 <main>
 <h2>the series</h2>
 <p class="intro">long stories, told properly. pick one and settle in.</p>
-<div class="series-layout" id="layout">
-<div class="series-grid" id="grid"></div>
-<section class="episodes" id="episodes" aria-live="polite" hidden>
-<div class="episodes-head"><h3 id="episodes-title"></h3><button type="button" class="btn" id="close">close</button></div>
-<div class="episode-grid" id="list"></div>
-</section>
+<nav class="picker" id="picker" aria-label="choose a series"></nav>
+<article class="spread">
+<div class="story"><img id="cover" alt="" onerror="this.hidden=true"><div><h3 id="title"></h3><p id="desc"></p></div></div>
+<div class="stage" id="stage">
+<p class="note" id="note" aria-live="polite"></p>
+<div class="video-wrap"><iframe id="player" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div>
 </div>
+<h4>all episodes</h4>
+<div class="reel" id="reel"></div>
+</article>
 <a class="back" href="index.html">back to the gold</a>
 </main>
 <script>
-/* ADD NEW SERIES HERE. "id" is the part of the YouTube link after v= */
+/* ADD NEW SERIES HERE. "id" is the part of the YouTube link after v=
+   Thumbnails come from YouTube automatically. */
 const SERIES=[
   {key:'diana',title:'Princess Diana',cover:'./assets/diana-coverimage.png',
    description:"the life, the marriage, and the myth of the people's princess.",
@@ -43,31 +47,33 @@ const SERIES=[
    ]}
 ];
 const $=id=>document.getElementById(id);
-let open=null;
-function show(s){
-  open=s?s.key:null;
-  $('layout').classList.toggle('is-open',!!s);
-  $('episodes').hidden=!s;
-  document.querySelectorAll('.series-card').forEach(c=>{
-    c.setAttribute('aria-expanded',c.dataset.key===open);
-    c.classList.toggle('dimmed',!!s&&c.dataset.key!==open);
-  });
-  $('episodes-title').textContent=s?s.title:'';
-  $('list').innerHTML=s?s.episodes.map(e=>`<div class="episode"><h4>${e.title}</h4><div class="video-wrap"><iframe src="https://www.youtube.com/embed/${e.id}" title="${e.title}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div></div>`).join(''):'';
-  if(s&&matchMedia('(max-width:820px)').matches)$('episodes').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+let series;
+function play(i,auto){
+  const e=series.episodes[i];
+  $('player').src=`https://www.youtube.com/embed/${e.id}${auto?'?autoplay=1':''}`;
+  $('player').title=e.title;
+  $('note').textContent=`★ now showing: part ${i+1}`;
+  [...$('reel').children].forEach((b,n)=>b.setAttribute('aria-pressed',n===i));
 }
-SERIES.forEach(s=>{
-  const c=document.createElement('button');
-  c.type='button';c.className='series-card';c.dataset.key=s.key;
-  c.setAttribute('aria-expanded','false');c.setAttribute('aria-controls','episodes');
-  c.innerHTML=`<img class="arch series-cover" src="${s.cover}" alt="${s.title} series cover"><h3>${s.title}</h3><p>${s.description}</p><span class="series-meta">${s.episodes.length} episodes</span>`;
-  c.querySelector('img').onerror=e=>e.target.outerHTML='<div class="series-cover-fallback">cover image unavailable</div>';
-  c.onclick=()=>show(open===s.key?null:s);
-  $('grid').appendChild(c);
+function choose(s){
+  series=s;
+  $('cover').hidden=false;$('cover').src=s.cover;$('cover').alt=s.title+' series cover';
+  $('title').textContent=s.title;$('desc').textContent=s.description;
+  $('reel').innerHTML=s.episodes.map((e,i)=>`<button type="button" class="clip"><span class="num">${i+1}</span><img src="https://i.ytimg.com/vi/${e.id}/hqdefault.jpg" alt=""><span>${e.title}</span></button>`).join('');
+  [...$('reel').children].forEach((b,i)=>b.onclick=()=>{
+    if(b.getAttribute('aria-pressed')==='true')return;
+    $('stage').classList.add('fading');
+    setTimeout(()=>{play(i,true);$('stage').classList.remove('fading');},250);
+    $('stage').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  });
+  play(0);
+}
+if(SERIES.length>1)SERIES.forEach(s=>{
+  const b=document.createElement('button');
+  b.type='button';b.className='btn';b.textContent=s.title;
+  b.onclick=()=>choose(s);$('picker').appendChild(b);
 });
-function close(){const k=open;show(null);document.querySelector(`[data-key="${k}"]`).focus();}
-$('close').onclick=close;
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open)close();});
+choose(SERIES[0]);
 </script>
 <footer>gilded lilies · media, history &amp; the glitter on top</footer>
 </body>
