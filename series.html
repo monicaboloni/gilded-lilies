@@ -20,19 +20,18 @@
 <p class="hero-tagline">media, history, and the glitter on top</p>
 </header>
 <main>
+<div id="shelf" class="fade">
 <h2>the series</h2>
 <p class="intro">long stories, told properly. pick one and settle in.</p>
-<nav class="picker" id="picker" aria-label="choose a series"></nav>
-<article class="spread">
-<div class="story"><img id="cover" alt="" onerror="this.hidden=true"><div><h3 id="title"></h3><p id="desc"></p></div></div>
-<div class="stage" id="stage">
-<p class="note" id="note" aria-live="polite"></p>
-<div class="video-wrap"><iframe id="player" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div>
-</div>
-<h4>all episodes</h4>
-<div class="reel" id="reel"></div>
-</article>
+<div class="covers" id="covers"></div>
 <a class="back" href="index.html">back to the gold</a>
+</div>
+<section id="view" class="view fade" hidden>
+<button type="button" class="btn" id="close">all series</button>
+<header><h2 id="title" tabindex="-1"></h2><p id="desc"></p></header>
+<div id="stage" class="stage fade" hidden><p class="note" id="note" aria-live="polite"></p><div class="video-wrap"><iframe id="player" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div></div>
+<div class="strip"><h3>the full series</h3><div class="reel" id="reel"></div></div>
+</section>
 </main>
 <script>
 /* ADD NEW SERIES HERE. "id" is the part of the YouTube link after v=
@@ -47,33 +46,38 @@ const SERIES=[
    ]}
 ];
 const $=id=>document.getElementById(id);
-let series;
-function play(i,auto){
-  const e=series.episodes[i];
-  $('player').src=`https://www.youtube.com/embed/${e.id}${auto?'?autoplay=1':''}`;
-  $('player').title=e.title;
-  $('note').textContent=`★ now showing: part ${i+1}`;
-  [...$('reel').children].forEach((b,n)=>b.setAttribute('aria-pressed',n===i));
-}
-function choose(s){
-  series=s;
-  $('cover').hidden=false;$('cover').src=s.cover;$('cover').alt=s.title+' series cover';
+let last;
+function open_(s,card){
+  last=card;
   $('title').textContent=s.title;$('desc').textContent=s.description;
-  $('reel').innerHTML=s.episodes.map((e,i)=>`<button type="button" class="clip"><span class="num">${i+1}</span><img src="https://i.ytimg.com/vi/${e.id}/hqdefault.jpg" alt=""><span>${e.title}</span></button>`).join('');
-  [...$('reel').children].forEach((b,i)=>b.onclick=()=>{
-    if(b.getAttribute('aria-pressed')==='true')return;
-    $('stage').classList.add('fading');
-    setTimeout(()=>{play(i,true);$('stage').classList.remove('fading');},250);
-    $('stage').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  $('reel').innerHTML=s.episodes.map((e,i)=>`<button type="button" class="clip" aria-pressed="false"><img src="https://i.ytimg.com/vi/${e.id}/hqdefault.jpg" alt=""><span>${e.title}</span></button>`).join('');
+  [...$('reel').children].forEach((b,i,all)=>b.onclick=()=>{
+    const e=s.episodes[i];
+    $('player').src=`https://www.youtube.com/embed/${e.id}?autoplay=1`;
+    $('player').title=e.title;
+    $('note').textContent=`★ now showing: part ${i+1}`;
+    all.forEach(c=>c.setAttribute('aria-pressed',c===b));
+    $('stage').hidden=false;
+    $('stage').scrollIntoView({block:'nearest'});
   });
-  play(0);
+  $('shelf').hidden=true;$('view').hidden=false;
+  $('title').focus({preventScroll:true});
+  $('view').scrollIntoView();
 }
-if(SERIES.length>1)SERIES.forEach(s=>{
-  const b=document.createElement('button');
-  b.type='button';b.className='btn';b.textContent=s.title;
-  b.onclick=()=>choose(s);$('picker').appendChild(b);
+function close_(){
+  $('player').removeAttribute('src');
+  $('stage').hidden=true;$('view').hidden=true;$('shelf').hidden=false;
+  last.focus();
+}
+SERIES.forEach(s=>{
+  const c=document.createElement('button');
+  c.type='button';c.className='series-card';
+  c.innerHTML=`<img class="arch series-cover" src="${s.cover}" alt="" onerror="this.hidden=true"><h3>${s.title}</h3><p>${s.description}</p><span class="series-meta">${s.episodes.length} episodes</span>`;
+  c.onclick=()=>open_(s,c);
+  $('covers').appendChild(c);
 });
-choose(SERIES[0]);
+$('close').onclick=close_;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('view').hidden)close_();});
 </script>
 <footer>gilded lilies · media, history &amp; the glitter on top</footer>
 </body>
