@@ -1,30 +1,19 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RTB1JZ61DR"></script>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){gtag('js', new Date());}
-gtag('config', 'G-RTB1JZ61DR');
-</script>
-
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RTB1JZ61DR');</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Get in Touch | Gilded Lilies</title>
 <meta name="description" content="Have a video idea, a question, or something you'd like to share? Get in touch with Gilded Lilies.">
-
 <meta property="og:title" content="Get in Touch | Gilded Lilies">
 <meta property="og:description" content="Video ideas, questions, and everything in between.">
 <meta property="og:type" content="website">
-
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
-
 <body class="">
-
 <header class="hero">
 <nav class="site-nav" aria-label="main">
 <a href="index.html">home</a>
@@ -32,72 +21,38 @@ gtag('config', 'G-RTB1JZ61DR');
 <a href="series.html">series</a>
 <a href="suggest.html" aria-current="page">get in touch</a>
 </nav>
-
 <h1 class="hero-title">Gilded Lilies</h1>
 <p class="hero-tagline">where history meets culture, scandal and intrigue</p>
 </header>
-
-<main>
-
+<main class="page">
+<div class="contact">
+<div>
 <h2>get in touch</h2>
 <p class="intro">Have a video idea, a question, or something you'd like to share? I'd love to hear from you.</p>
-
+</div>
 <form id="suggest-form">
-
 <label for="suggestion">what's on your mind?</label>
-<textarea
-id="suggestion"
-name="suggestion"
-rows="4"
-required
-data-fs-field
-placeholder="Share your idea, question, or message...">
-</textarea>
+<textarea id="suggestion" name="suggestion" rows="4" required data-fs-field placeholder="Share your idea, question, or message..."></textarea>
 <span data-fs-error="suggestion"></span>
-
 <label for="name">your name or handle (optional)</label>
-<input
-type="text"
-id="name"
-name="name"
-data-fs-field
-placeholder="How should I address you?">
+<input type="text" id="name" name="name" data-fs-field placeholder="How should I address you?">
 <span data-fs-error="name"></span>
-
 <label for="email">email (optional)</label>
-<input
-type="email"
-id="email"
-name="email"
-data-fs-field
-placeholder="Only if you'd like a reply">
+<input type="email" id="email" name="email" data-fs-field placeholder="Only if you'd like a reply">
 <span data-fs-error="email"></span>
-
 <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
-
 <button type="submit" class="btn solid" data-fs-submit-btn>send message</button>
-
 <div data-fs-success></div>
 <div data-fs-error></div>
-
 </form>
-
+</div>
 <a class="back" href="index.html">back to the gold</a>
-
 </main>
-
 <script>
-window.formspree = window.formspree || function(){
-(formspree.q = formspree.q || []).push(arguments);
-};
-formspree('initForm', {
-formElement: '#suggest-form',
-formId: 'meaodnve'
-});
+window.formspree=window.formspree||function(){(formspree.q=formspree.q||[]).push(arguments);};
+formspree('initForm',{formElement:'#suggest-form',formId:'meaodnve'});
 </script>
 <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
-
 <footer>gilded lilies · where history meets culture, scandal and intrigue.</footer>
-
 </body>
 </html>
