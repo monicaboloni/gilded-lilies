@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,11 +10,9 @@
 <meta property="og:title" content="series | Gilded Lilies">
 <meta property="og:description" content="multi-part deep dives, all in one place.">
 <meta property="og:type" content="website">
-
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
-
 <body class="">
 <header class="hero">
 <nav class="site-nav" aria-label="main">
@@ -27,16 +24,14 @@
 <h1 class="hero-title">Gilded Lilies</h1>
 <p class="hero-tagline">where history meets culture, scandal and intrigue</p>
 </header>
-
 <main>
-<div id="shelf" class="fade">
+<div id="shelf" class="page fade">
 <h2>the series</h2>
 <p class="intro">long stories, told properly. pick one and settle in.</p>
 <div class="covers" id="covers"></div>
 <a class="back" href="index.html">back to the gold</a>
 </div>
-
-<section id="view" class="view fade" hidden>
+<section id="view" class="page view fade" hidden>
 <button type="button" class="btn" id="close">all series</button>
 <header>
 <h2 id="title" tabindex="-1"></h2>
@@ -54,7 +49,6 @@
 </div>
 </section>
 </main>
-
 <script>
 /* ADD NEW SERIES HERE. "id" is the part of the YouTube link after v=
    Thumbnails come from YouTube automatically. */
@@ -75,7 +69,7 @@ function open_(s,card){
   last=card;
   $('title').textContent=s.title;
   $('desc').textContent=s.description;
-  $('reel').innerHTML=s.episodes.map((e,i)=>`<button type="button" class="clip" aria-pressed="false"><img src="https://i.ytimg.com/vi/${e.id}/hqdefault.jpg" alt=""><span>${e.title}</span></button>`).join('');
+  $('reel').innerHTML=s.episodes.map(e=>`<button type="button" class="clip" aria-pressed="false"><img src="https://i.ytimg.com/vi/${e.id}/hqdefault.jpg" alt=""><span>${e.title}</span></button>`).join('');
   [...$('reel').children].forEach((b,i,all)=>b.onclick=()=>{
     const e=s.episodes[i];
     $('player').src=`https://www.youtube.com/embed/${e.id}?autoplay=1`;
@@ -109,14 +103,10 @@ SERIES.forEach(s=>{
 });
 
 $('close').onclick=close_;
-
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&!$('view').hidden)close_();
 });
 </script>
-
-<footer>
-gilded lilies · where history meets culture, scandal and intrigue.
-</footer>
+<footer>gilded lilies · where history meets culture, scandal and intrigue.</footer>
 </body>
 </html>
