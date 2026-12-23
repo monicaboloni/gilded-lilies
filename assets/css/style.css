@@ -14,7 +14,7 @@ p{margin:0 0 1.25rem}
 /* masthead */
 .hero{position:relative;text-align:center;color:#fff;padding:5.5rem var(--gutter) 3rem;
 background:linear-gradient(rgba(74,16,40,.55),rgba(74,16,40,.3),rgba(74,16,40,.7)),url('../site/hero-bg.jpg') center 35%/cover}
-.home .hero{min-height:88svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.home .hero{min-height:62svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
 .site-nav{position:absolute;top:0;left:var(--gutter);right:var(--gutter);display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem 2.5rem;padding:1.25rem 0;border-bottom:1px solid #fff6;font-size:.95rem}
 .site-nav a{border-bottom:1px solid transparent}
 .site-nav a:hover,.site-nav a[aria-current]{border-color:#fff}
@@ -46,8 +46,6 @@ footer{padding:2.5rem var(--gutter);text-align:center;font:italic 1.3rem var(--d
 .about{background:var(--petal)}
 .about-inner{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(2rem,7vw,6rem)}
 .about-inner p{max-width:36rem}
-.about-inner h2+p{font:1.65rem/1.45 var(--display)}
-.about-inner h2+p::first-letter{float:left;font-size:4.6rem;line-height:.85;padding:.1em .1em 0 0;color:var(--fuchsia)}
 .podcast-card{border-left:var(--rule);padding-left:clamp(1.5rem,3vw,3rem)}
 .about-label{font:italic 1.75rem var(--display)}
 .arch{display:block;width:100%;aspect-ratio:1;object-fit:cover;margin-bottom:1.5rem}
@@ -87,6 +85,15 @@ input,textarea{width:100%;background:transparent;border:0;border-bottom:1px soli
 input:focus,textarea:focus{background:var(--petal)}
 [aria-invalid=true]{border-bottom:2px solid var(--fuchsia)}
 form .btn{margin-top:2rem}
+
+/* home: compact, video close to the hero */
+.home .section{padding-top:2.5rem;padding-bottom:2.5rem}
+.home .latest{text-align:center;padding-top:1.5rem}
+.home h2{font-size:clamp(2.2rem,4vw,3.2rem);margin-bottom:1rem}
+.feature{max-width:960px;margin:0 auto;padding:.7rem;border:1px solid var(--gilt)}
+.about-inner p{font:400 1.0625rem/1.7 var(--body)}
+.about-inner .about-label{font:italic 1.75rem var(--display)}
+.podcast-card .arch{max-width:260px}
 
 @media(max-width:820px){
 .about-inner,.post,.contact,.reel{grid-template-columns:1fr}
