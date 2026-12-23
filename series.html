@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,15 +11,23 @@
 <meta property="og:title" content="series | Gilded Lilies">
 <meta property="og:description" content="multi-part deep dives, all in one place.">
 <meta property="og:type" content="website">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
+
 <body class="">
 <header class="hero">
-<nav class="site-nav" aria-label="main"><a href="index.html">home</a><a href="substack.html">substack</a><a href="series.html" aria-current="page">series</a><a href="suggest.html">get in touch</a></nav>
+<nav class="site-nav" aria-label="main">
+<a href="index.html">home</a>
+<a href="substack.html">substack</a>
+<a href="series.html" aria-current="page">series</a>
+<a href="suggest.html">get in touch</a>
+</nav>
 <h1 class="hero-title">Gilded Lilies</h1>
 <p class="hero-tagline">where history meets culture, scandal and intrigue</p>
 </header>
+
 <main>
 <div id="shelf" class="fade">
 <h2>the series</h2>
@@ -26,13 +35,26 @@
 <div class="covers" id="covers"></div>
 <a class="back" href="index.html">back to the gold</a>
 </div>
+
 <section id="view" class="view fade" hidden>
 <button type="button" class="btn" id="close">all series</button>
-<header><h2 id="title" tabindex="-1"></h2><p id="desc"></p></header>
-<div id="stage" class="stage fade" hidden><p class="note" id="note" aria-live="polite"></p><div class="video-wrap"><iframe id="player" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div></div>
-<div class="strip"><h3>the full series</h3><div class="reel" id="reel"></div></div>
+<header>
+<h2 id="title" tabindex="-1"></h2>
+<p id="desc"></p>
+</header>
+<div id="stage" class="stage fade" hidden>
+<p class="note" id="note" aria-live="polite"></p>
+<div class="video-wrap">
+<iframe id="player" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+</div>
+<div class="strip">
+<h3>the full series</h3>
+<div class="reel" id="reel"></div>
+</div>
 </section>
 </main>
+
 <script>
 /* ADD NEW SERIES HERE. "id" is the part of the YouTube link after v=
    Thumbnails come from YouTube automatically. */
@@ -45,11 +67,14 @@ const SERIES=[
      {title:'Princess Diana Part 3',id:'39koJUkVGk4'}
    ]}
 ];
+
 const $=id=>document.getElementById(id);
 let last;
+
 function open_(s,card){
   last=card;
-  $('title').textContent=s.title;$('desc').textContent=s.description;
+  $('title').textContent=s.title;
+  $('desc').textContent=s.description;
   $('reel').innerHTML=s.episodes.map((e,i)=>`<button type="button" class="clip" aria-pressed="false"><img src="https://i.ytimg.com/vi/${e.id}/hqdefault.jpg" alt=""><span>${e.title}</span></button>`).join('');
   [...$('reel').children].forEach((b,i,all)=>b.onclick=()=>{
     const e=s.episodes[i];
@@ -60,25 +85,38 @@ function open_(s,card){
     $('stage').hidden=false;
     $('stage').scrollIntoView({block:'nearest'});
   });
-  $('shelf').hidden=true;$('view').hidden=false;
+  $('shelf').hidden=true;
+  $('view').hidden=false;
   $('title').focus({preventScroll:true});
   $('view').scrollIntoView();
 }
+
 function close_(){
   $('player').removeAttribute('src');
-  $('stage').hidden=true;$('view').hidden=true;$('shelf').hidden=false;
+  $('stage').hidden=true;
+  $('view').hidden=true;
+  $('shelf').hidden=false;
   last.focus();
 }
+
 SERIES.forEach(s=>{
   const c=document.createElement('button');
-  c.type='button';c.className='series-card';
+  c.type='button';
+  c.className='series-card';
   c.innerHTML=`<img class="arch series-cover" src="${s.cover}" alt="" onerror="this.hidden=true"><h3>${s.title}</h3><p>${s.description}</p><span class="series-meta">${s.episodes.length} episodes</span>`;
   c.onclick=()=>open_(s,c);
   $('covers').appendChild(c);
 });
+
 $('close').onclick=close_;
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('view').hidden)close_();});
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!$('view').hidden)close_();
+});
 </script>
-<footer>gilded lilies · media, history &amp; the glitter on top</footer>
+
+<footer>
+gilded lilies · where history meets culture, scandal and intrigue.
+</footer>
 </body>
 </html>
