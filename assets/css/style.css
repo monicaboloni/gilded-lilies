@@ -1,5 +1,5 @@
 :root{
-/* brand */ --sun:#ffe600;--gold:#f2da00;--pink:#ff79ad;
+/* brand */ --pink:#ff79ad;
 /* beach */ --amaranth:#933b5b;--thulian:#b5728a;--brook:#aabaae;--chalk:#e3d6bf;--olive:#9f9679;
 --rule:1px solid var(--olive);--gutter:clamp(1.25rem,5vw,4rem);--space:clamp(3.5rem,8vw,6.5rem);
 --display:'Instrument Serif',Georgia,serif;--body:'DM Sans',Arial,sans-serif}
@@ -19,14 +19,14 @@ background:linear-gradient(rgba(147,59,91,.7),rgba(147,59,91,.45),rgba(147,59,91
 .home .hero{min-height:62svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
 .site-nav{position:absolute;top:0;left:var(--gutter);right:var(--gutter);display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem 2.5rem;padding:1.25rem 0;border-bottom:1px solid var(--pink);font-size:.95rem}
 .site-nav a{border-bottom:1px solid transparent}
-.site-nav a:hover,.site-nav a[aria-current]{border-color:var(--sun)}
+.site-nav a:hover,.site-nav a[aria-current]{border-color:#fff6b8}
 .hero-title{font-size:clamp(4rem,14vw,11.5rem);letter-spacing:-.035em;line-height:.85}
 body:not(.home) .hero-title{font-size:clamp(3.5rem,9vw,7rem)}
-.hero-tagline{font:italic clamp(1.15rem,2.2vw,1.5rem)/1.4 var(--display);margin:1rem 0 0;color:var(--sun)}
+.hero-tagline{font:italic clamp(1.15rem,2.2vw,1.5rem)/1.4 var(--display);margin:1rem 0 0;color:var(--chalk)}
 .site-nav,.hero-title,.hero-tagline{text-shadow:0 1px 10px rgba(60,20,35,.8)}
 .links{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 2rem;width:100%;max-width:1120px;margin-top:2rem;padding-top:1.25rem;border-top:1px solid var(--pink)}
 .links a{border-bottom:1px solid var(--pink)}
-.links a:hover{border-color:var(--sun)}
+.links a:hover{border-color:var(--chalk)}
 
 /* layout: ruled sections, left aligned */
 .section,.page{padding:var(--space) max(var(--gutter),(100% - 1120px)/2)}
@@ -34,12 +34,12 @@ body:not(.home) .hero-title{font-size:clamp(3.5rem,9vw,7rem)}
 .intro{max-width:38rem;font:1.4rem/1.55 var(--display)}
 .btn{display:inline-block;padding:.8rem 1.75rem;border:1px solid var(--amaranth);background:transparent;color:var(--amaranth);font:500 .95rem/1.4 var(--body);cursor:pointer;transition:background .2s,color .2s}
 .btn:hover,.btn.solid{background:var(--amaranth);color:var(--chalk)}
-.btn.solid{background:var(--sun);color:var(--amaranth);border-color:var(--sun)}
-.btn.solid:hover{background:var(--amaranth);color:var(--chalk);border-color:var(--amaranth)}
+.btn.solid:hover{background:transparent;color:var(--amaranth)}
+.about .btn.solid{background:var(--chalk);color:var(--amaranth);border-color:var(--chalk)}
 .btn:disabled{opacity:.6}
 .back{display:inline-block;margin-top:3rem;font:italic 1.3rem var(--display);border-bottom:1px solid}
 .section+.back{margin:0 var(--gutter) 3rem}
-footer{padding:2.5rem var(--gutter);text-align:center;font:italic 1.3rem var(--display);background:var(--gold);color:var(--amaranth)}
+footer{padding:2.5rem var(--gutter);text-align:center;font:italic 1.3rem var(--display);background:var(--chalk);color:var(--amaranth);border-top:var(--rule)}
 
 /* video */
 .video-wrap{position:relative;aspect-ratio:16/9;background:var(--amaranth)}
@@ -47,9 +47,9 @@ footer{padding:2.5rem var(--gutter);text-align:center;font:italic 1.3rem var(--d
 
 /* about */
 .about{background:var(--amaranth);color:var(--chalk)}
-.about h2,.about .about-label{color:var(--sun)}
-.about .btn.solid:hover{background:var(--chalk);color:var(--amaranth);border-color:var(--chalk)}
-.about :focus-visible,.hero :focus-visible{outline-color:var(--sun)}
+.about h2,.about .about-label{color:var(--chalk)}
+.about .btn.solid:hover{background:#ffdce9;border-color:#ffdce9}
+.about :focus-visible,.hero :focus-visible{outline-color:var(--chalk)}
 .about-inner{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(2rem,7vw,6rem)}
 .about-inner p{max-width:36rem}
 .podcast-card{border-left:var(--rule);padding-left:clamp(1.5rem,3vw,3rem)}
@@ -189,3 +189,8 @@ input,textarea{transition:background-color .35s ease,border-color .35s ease}
 @keyframes unveil{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(-6px)}}
 @keyframes appear{from{opacity:0}}
 @keyframes leave{to{opacity:0}}
+
+/* social links: solid buttons */
+.links{gap:.75rem}
+.links a{padding:.55rem 1.4rem;background:#fffafb;color:var(--amaranth);border:1px solid #fffafb;font-weight:600;box-shadow:0 4px 14px rgba(60,20,35,.45);transition:background-color .3s ease,border-color .3s ease,translate .3s ease}
+.links a:hover{background:#ffdce9;border-color:#ffdce9;translate:0 -3px}
