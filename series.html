@@ -6,9 +6,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>series | Gilded Lilies</title>
-<meta name="description" content="Every Gilded Lilies series in one place. Pick a series to watch all the episodes.">
+<meta name="description" content="Every Gilded Lilies series and collection in one place. Pick one and start watching.">
 <meta property="og:title" content="series | Gilded Lilies">
-<meta property="og:description" content="multi-part deep dives, all in one place.">
+<meta property="og:description" content="deep dives and screen analysis, all in one place.">
 <meta property="og:type" content="website">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
@@ -27,7 +27,7 @@
 <main>
 <div id="shelf" class="page fade">
 <h2>the series</h2>
-<p class="intro">long stories, told properly. pick one and settle in.</p>
+<p class="intro">deep dives, rabbit holes and second looks. pick one and settle in.</p>
 <div class="covers" id="covers"></div>
 <a class="back" href="index.html">back to the gold</a>
 </div>
@@ -44,21 +44,31 @@
 </div>
 </div>
 <div class="strip">
-<h3>the full series</h3>
+<h3 id="reel-title"></h3>
 <div class="reel" id="reel"></div>
 </div>
 </section>
 </main>
 <script>
-/* ADD NEW SERIES HERE. "id" is the part of the YouTube link after v=
-   Thumbnails come from YouTube automatically. */
+/* ADD NEW SERIES HERE. "id" is the part of the YouTube link after v= (stop before any &)
+   Thumbnails come from YouTube automatically.
+   parts:true is for one story told in order. Leave it out for a collection. */
 const SERIES=[
-  {key:'diana',title:'Princess Diana',cover:'assets/series/diana-coverimage.png',
+  {key:'diana',title:'Princess Diana',cover:'assets/series/diana-coverimage.png',parts:true,
    description:"the life, the marriage, and the myth of the people's princess.",
    episodes:[
      {title:'Princess Diana Part 1',id:'MKkYxoj42pY'},
      {title:'Princess Diana Part 2',id:'2ZE5DJEabF0'},
      {title:'Princess Diana Part 3',id:'39koJUkVGk4'}
+   ]},
+  {key:'film',title:'Film & TV Analysis',cover:'assets/series/filmanalysis.png',
+   description:'a closer look at the movies and shows we love.',
+   /* replace these four placeholder titles with your video titles */
+   episodes:[
+     {title:'film analysis no. 1',id:'q8o34piXSwk'},
+     {title:'film analysis no. 2',id:'9LV8sQH3tRo'},
+     {title:'film analysis no. 3',id:'bHo_IM9xDWM'},
+     {title:'film analysis no. 4',id:'0ajbLQ0zx1g'}
    ]}
 ];
 
@@ -69,12 +79,15 @@ function open_(s,card){
   last=card;
   $('title').textContent=s.title;
   $('desc').textContent=s.description;
+  $('reel-title').textContent=s.parts?'the full series':'all the videos';
+  $('player').removeAttribute('src');
+  $('stage').hidden=true;
   $('reel').innerHTML=s.episodes.map(e=>`<button type="button" class="clip" aria-pressed="false"><img src="https://i.ytimg.com/vi/${e.id}/hqdefault.jpg" alt=""><span>${e.title}</span></button>`).join('');
   [...$('reel').children].forEach((b,i,all)=>b.onclick=()=>{
     const e=s.episodes[i];
     $('player').src=`https://www.youtube.com/embed/${e.id}?autoplay=1`;
     $('player').title=e.title;
-    $('note').textContent=`★ now showing: part ${i+1}`;
+    $('note').textContent=s.parts?`★ now showing: part ${i+1}`:`★ now showing: ${e.title}`;
     all.forEach(c=>c.setAttribute('aria-pressed',c===b));
     $('stage').hidden=false;
     $('stage').scrollIntoView({block:'nearest'});
@@ -97,7 +110,7 @@ SERIES.forEach(s=>{
   const c=document.createElement('button');
   c.type='button';
   c.className='series-card';
-  c.innerHTML=`<img class="arch series-cover" src="${s.cover}" alt="" onerror="this.hidden=true"><h3>${s.title}</h3><p>${s.description}</p><span class="series-meta">${s.episodes.length} episodes</span>`;
+  c.innerHTML=`<img class="arch series-cover" src="${s.cover}" alt="" onerror="this.hidden=true"><h3>${s.title}</h3><p>${s.description}</p><span class="series-meta">${s.episodes.length} ${s.parts?'episodes':'videos'}</span>`;
   c.onclick=()=>open_(s,c);
   $('covers').appendChild(c);
 });
