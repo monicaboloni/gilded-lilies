@@ -15,7 +15,7 @@ p{margin:0 0 1.25rem}
 
 /* masthead */
 .hero{position:relative;text-align:center;color:var(--chalk);padding:5.5rem var(--gutter) 3rem;
-background:linear-gradient(rgba(147,59,91,.7),rgba(147,59,91,.45),rgba(147,59,91,.85)),url('../site/hero-bg.jpg') center 35%/cover}
+background:linear-gradient(rgba(147,59,91,.35),rgba(147,59,91,.25),rgba(147,59,91,.45)),url('../site/hero-bg.jpg') center 35%/cover}
 .home .hero{min-height:62svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
 .site-nav{position:absolute;top:0;left:var(--gutter);right:var(--gutter);display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem 2.5rem;padding:1.25rem 0;border-bottom:1px solid var(--pink);font-size:.95rem}
 .site-nav a{border-bottom:1px solid transparent}
@@ -99,7 +99,7 @@ form .btn{margin-top:2rem}
 .home .section{padding-top:2.5rem;padding-bottom:2.5rem}
 .home .latest{text-align:center;padding-top:1.5rem}
 .home h2{font-size:clamp(2.2rem,4vw,3.2rem);margin-bottom:1rem}
-.feature{max-width:960px;margin:0 auto;padding:.7rem;border:2px solid var(--pink);background:var(--brook)}
+.feature{max-width:960px;margin:0 auto;padding:.7rem;border:2px solid var(--pink)}
 .about-inner p{font:400 1.0625rem/1.7 var(--body)}
 .about-inner .about-label{font:italic 1.75rem var(--display)}
 .podcast-card .arch{max-width:260px}
@@ -194,3 +194,6 @@ input,textarea{transition:background-color .35s ease,border-color .35s ease}
 .links{gap:.75rem}
 .links a{padding:.55rem 1.4rem;background:#fffafb;color:var(--amaranth);border:1px solid #fffafb;font-weight:600;box-shadow:0 4px 14px rgba(60,20,35,.45);transition:background-color .3s ease,border-color .3s ease,translate .3s ease}
 .links a:hover{background:#ffdce9;border-color:#ffdce9;translate:0 -3px}
+
+/* white header text */
+.hero,.hero-title,.hero-tagline,.site-nav{color:#fffafb}
