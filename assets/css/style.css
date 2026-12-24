@@ -79,7 +79,7 @@ footer{padding:2.5rem var(--gutter);text-align:center;font:italic 1.3rem var(--d
 .stage{margin-bottom:3rem;scroll-margin:1rem}
 .note{font:italic 1.3rem var(--display);color:var(--amaranth);margin-bottom:.5rem}
 .strip h3{font-size:2rem;margin-bottom:1.25rem}
-.reel{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.reel{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem}
 .clip{padding:0;border:0;background:none;color:inherit;font:1.35rem/1.3 var(--display);text-align:left;cursor:pointer}
 .clip img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:.75rem}
 .clip[aria-pressed=true] img{outline:3px solid var(--pink);outline-offset:2px}
