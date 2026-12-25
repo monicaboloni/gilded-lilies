@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop | Gilded Lilies</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+.shop .section{padding-top:3rem;padding-bottom:3rem}
+.center{text-align:center}
+.center .intro{margin:0 auto 1.75rem}
+.wide{display:block;width:100%;text-align:center}
+.script{font-family:'Pinyon Script',cursive;font-weight:400}
+.frame{position:relative;background:#f3dfe8;aspect-ratio:4/5;overflow:hidden}
+.frame::before{content:attr(data-file);position:absolute;inset:0;display:grid;place-items:center;padding:1rem;font-size:.8rem;text-align:center;overflow-wrap:anywhere}
+.frame img{position:relative;width:100%;height:100%;object-fit:cover}
+.product .frame{background:#fffdfb}
+.product .frame img{object-fit:contain}
+.collage{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-top:3rem;padding:1rem;background:#fffdfb;rotate:-1deg}
+.shop .band{background:var(--brook)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem}
+.card{padding:0;border:0;background:none;color:inherit;font:inherit;text-transform:uppercase;font-size:.85rem;letter-spacing:.05em;cursor:pointer}
+.card .frame{margin-bottom:.75rem;border:1px solid var(--amaranth)}
+.card span{display:block}
+.product{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--amaranth)}
+.info{padding:clamp(1.25rem,3vw,2.5rem);border-left:1px solid var(--amaranth)}
+.info h2{margin-bottom:.5rem;font-size:2.4rem}
+.price{font:italic 1.6rem var(--display)}
+.sizes button{min-width:2.75rem;margin:0 .35rem .5rem 0;padding:.3rem .6rem;border:1px solid var(--amaranth);border-radius:2rem;background:none;color:inherit;font:inherit;cursor:pointer}
+.sizes button[aria-pressed=true]{background:var(--amaranth);color:var(--chalk)}
+.info .btn{margin:1rem 0}
+@media(max-width:700px){.product{grid-template-columns:1fr}.info{border-left:0;border-top:1px solid var(--amaranth)}.collage{gap:.35rem;padding:.5rem}}
+</style>
+</head>
+<body class="shop">
+<header class="hero">
+<nav class="site-nav" aria-label="main">
+<a href="index.html">home</a>
+<a href="substack.html">substack</a>
+<a href="series.html">series</a>
+<a href="shop.html" aria-current="page">shop</a>
+<a href="suggest.html">get in touch</a>
+</nav>
+<h1 class="hero-title">Gilded Lilies</h1>
+<p class="hero-tagline">where history meets culture, scandal and intrigue</p>
+</header>
+<main>
+<section class="section center">
+<h2>the heiress collection</h2>
+<p class="intro">everyone's a heiress, a cultural heiress!</p>
+<a class="btn wide" href="#collection">explore more</a>
+<div class="collage">
+<div class="frame" data-file="campaign-1.png"><img src="assets/merch/campaign-1.png" alt="Campaign photo 1" onerror="this.remove()"></div>
+<div class="frame" data-file="campaign-2.png"><img src="assets/merch/campaign-2.png" alt="Campaign photo 2" onerror="this.remove()"></div>
+<div class="frame" data-file="campaign-3.png"><img src="assets/merch/campaign-3.png" alt="Campaign photo 3" onerror="this.remove()"></div>
+</div>
+</section>
+<section class="section band" id="collection">
+<div class="grid" id="grid"></div>
+</section>
+<section class="section" id="detail" hidden>
+<div class="product">
+<div class="frame" id="photo"></div>
+<div class="info">
+<h2 id="name" tabindex="-1"></h2>
+<p class="price" id="price"></p>
+<p id="about"></p>
+<div class="sizes" id="sizes" role="group" aria-label="size"></div>
+<button type="button" class="btn solid wide" id="buy">buy now</button>
+<p id="status" aria-live="polite"></p>
+</div>
+</div>
+<h2 class="script" style="margin:2.5rem 0 1rem">you may also like</h2>
+<div class="grid" id="more"></div>
+</section>
+</main>
+<footer>gilded lilies · where history meets culture, scandal and intrigue.</footer>
+<script>
+/* EDIT PRODUCTS HERE. Paste each Stripe or Shopify checkout link into "link". */
+const ITEMS=[
+ {name:'Heiress in Pink',price:'$18',file:'heiress-pink.png',about:'the heiress design in pink.',link:''},
+ {name:'Heiress in Blue',price:'$18',file:'heiress-blue.png',about:'the heiress design in blue.',link:''},
+ {name:'Heiress Tee',price:'$30',file:'heiress-tee.png',about:'the signature heiress shirt.',link:'',sizes:['S','M','L','XL']}
+];
+const $=id=>document.getElementById(id);
+const img=p=>`<img src="assets/merch/${p.file}" alt="${p.name}" onerror="this.remove()">`;
+let current;
+
+function cards(box,list){
+  box.innerHTML='';
+  list.forEach(p=>{
+    const b=document.createElement('button');
+    b.type='button';
+    b.className='card';
+    b.innerHTML=`<div class="frame" data-file="${p.file}">${img(p)}</div><span>${p.name}</span><span>${p.price}</span>`;
+    b.onclick=()=>show(p);
+    box.appendChild(b);
+  });
+}
+
+function show(p){
+  current=p;
+  $('photo').dataset.file=p.file;
+  $('photo').innerHTML=img(p);
+  $('name').textContent=p.name;
+  $('price').textContent=p.price;
+  $('about').textContent=p.about;
+  $('status').textContent='';
+  $('sizes').innerHTML=(p.sizes||[]).map(s=>`<button type="button" aria-pressed="false">${s}</button>`).join('');
+  [...$('sizes').children].forEach((b,i,all)=>b.onclick=()=>all.forEach(x=>x.setAttribute('aria-pressed',x===b)));
+  cards($('more'),ITEMS.filter(x=>x!==p));
+  $('detail').hidden=false;
+  $('name').focus({preventScroll:true});
+  $('detail').scrollIntoView();
+}
+
+$('buy').onclick=()=>{
+  if(current.sizes&&!$('sizes').querySelector('[aria-pressed=true]')) $('status').textContent='please pick a size.';
+  else if(current.link) location.href=current.link;
+  else $('status').textContent='this is a mock-up, so checkout is not connected yet.';
+};
+
+cards($('grid'),ITEMS);
+</script>
+</body>
+</html>
